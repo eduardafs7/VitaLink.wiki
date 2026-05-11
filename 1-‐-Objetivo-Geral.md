@@ -1,1 +1,1 @@
-.
+O VitaLink é um sistema web que permite a clínicas e hospitais compartilhar informações e serviços de saúde de pacientes idosos com seus familiares autorizados, promovendo o cuidado familiar colaborativo de forma segura, centralizada e acessível.
