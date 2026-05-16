@@ -34,10 +34,10 @@ Com base no modelo ISO 25010, o presente Plano de Qualidade define os atributos 
 
 ### 2.2 Ferramentas e Procedimentos de Medição
 
-Jest: Gerará relatórios automáticos indicando se atingimos a meta de 70% do código testado, garantindo que a lógica do sistema foi validada.
+* Jest: Gerará relatórios automáticos indicando se atingimos a meta de 70% do código testado, garantindo que a lógica do sistema foi validada.
 
-Postman: Serão feitos testes para garantir que as APIs enviem e recebam dados corretamente. Validará se o servidor responde em menos de 2s e se bloqueia acessos de familiares a dados de outros pacientes.
+* Postman: Serão feitos testes para garantir que as APIs enviem e recebam dados corretamente. Validará se o servidor responde em menos de 2s e se bloqueia acessos de familiares a dados de outros pacientes.
 
-Google Lighthouse: A ferramenta avaliará o tempo de carregamento visual da interface e se ela atende aos padrões de uso para diferentes perfis de usuários.
+* Google Lighthouse: A ferramenta avaliará o tempo de carregamento visual da interface e se ela atende aos padrões de uso para diferentes perfis de usuários.
 
-Logs e Banco de Dados: Será verificado se cada ação crítica, como um novo agendamento, por exemplo, gera um registro correspondente no banco de dados.
+* Logs e Banco de Dados: Será verificado se cada ação crítica, como um novo agendamento, por exemplo, gera um registro correspondente no banco de dados.
