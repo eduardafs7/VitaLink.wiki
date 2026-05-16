@@ -15,6 +15,8 @@ Com base no modelo ISO 25010, o presente Plano de Qualidade define os atributos 
 | Manutenibilidade | Modificabilidade | Permitir correções e melhorias futuras sem comprometer outras funcionalidades do sistema. | Cobertura de testes unitários > 70% para facilitar refatoração.
 | Manutenibilidade | Testabilidade | Facilitar a criação e execução de testes. | Existência de scripts de testes automatizados
 
+<br>
+
 
 ## 2. Metodologia para Validação
 
@@ -28,9 +30,7 @@ Com base no modelo ISO 25010, o presente Plano de Qualidade define os atributos 
 
 * **Integridade:** Verificação da segurança e do isolamento das informações entre diferentes usuários.
 
-
-***
-
+<br>
 
 ### 2.2 Ferramentas e Procedimentos de Medição
 
