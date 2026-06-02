@@ -1,9 +1,11 @@
-****1.**** Permitir que a clínica cadastre pacientes idosos e vincule familiares autorizados a cada perfil.
+**1.** Cadastrar médicos vinculados à clínica e associá-los aos prontuários dos pacientes idosos.
 
-****2.**** Permitir que familiares autorizados visualizem consultas agendadas, resultados de exames e prescrições médicas.
+**2.** Cadastrar pacientes idosos e registrar seus prontuários por médico responsável.
 
-****3.**** Permitir que familiares agendem consultas em nome do paciente diretamente pela plataforma.
+**3.** Cadastrar familiares autorizados e vinculá-los ao perfil do paciente idoso.
 
-****4.**** Enviar notificações automáticas aos familiares sobre eventos relevantes (consultas, exames prontos).
+**4.** Permitir que o familiar consulte o prontuário do idoso filtrado pelo médico responsável.
 
-****5.**** Disponibilizar um painel administrativo para a equipe da clínica gerenciar pacientes, vínculos e agendamentos.
+**5.** Permitir que o familiar envie um e-mail diretamente ao médico cujo prontuário foi consultado.
+
+**6.** Garantir que o acesso ao prontuário ocorra somente mediante autorização formal registrada pela clínica.
