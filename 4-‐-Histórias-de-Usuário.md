@@ -1,33 +1,36 @@
-**Perfis de usuário:** Familiar Autorizado · Atendente da Clínica · Administrador da Clínica
+### Personas
 
-**HdU01 — Vincular familiar ao paciente**
+**Atendente da Clínica:** profissional responsável por cadastrar pacientes idosos, médicos e familiares no sistema, gerenciar os vínculos entre eles e controlar as autorizações de acesso aos prontuários.
+
+**Familiar Autorizado:** membro da família do paciente idoso que acessa o sistema para consultar o prontuário do parente organizado por médico responsável e enviar e-mails diretamente ao profissional de saúde.
+
+**Administrador da Clínica:** responsável pela gestão geral da plataforma, incluindo controle de usuários, visualização de logs de ações e configurações do sistema.
+
+### HdU01 — Vincular familiar ao paciente
 
 Como atendente da clínica, quero cadastrar um familiar e vinculá-lo ao perfil de um paciente idoso, para que ele possa acompanhar o cuidado de forma remota.
 
-**HdU02 — Visualizar consultas agendadas**
+### HdU02 — Cadastrar médico e prontuário
 
-Como familiar autorizado, quero ver todas as consultas agendadas do meu parente idoso, para que eu possa me organizar para acompanhá-lo quando necessário.
+Como atendente da clínica, quero cadastrar um médico e registrar o prontuário do paciente associado a ele, para que o histórico clínico fique organizado por profissional responsável.
 
-**HdU03 — Agendar consulta em nome do paciente**
+### HdU03 — Consultar prontuário por médico
 
-Como familiar autorizado, quero agendar uma consulta para o meu parente diretamente pela plataforma, para evitar ter que ligar para a clínica.
+Como familiar autorizado, quero selecionar um médico e visualizar o prontuário do meu parente idoso referente a esse profissional, para acompanhar o histórico clínico de forma organizada.
 
-**HdU04 — Cancelar consulta**
+### HdU04 — Enviar e-mail ao médico
 
-Como familiar autorizado, quero cancelar uma consulta com antecedência, para liberar a agenda da clínica e avisar meu parente.
+Como familiar autorizado, quero enviar um e-mail diretamente ao médico responsável pelo prontuário que estou consultando, para tirar dúvidas sobre o estado de saúde do meu parente.
 
-**HdU05 — Visualizar resultado de exames**
+### HdU05 — Liberar prontuário para familiares
 
-Como familiar autorizado, quero acessar os resultados de exames do meu parente assim que forem liberados, para acompanhar sua evolução clínica sem depender de terceiros.
+Como atendente da clínica, quero liberar o prontuário de um paciente para seus familiares vinculados, para garantir que o acesso ocorra somente após autorização formal.
 
-**HdU06 — Liberar resultado de exame**
+### HdU06 — Gerenciar pacientes e médicos
 
-Como atendente da clínica, quero liberar o resultado de um exame para os familiares vinculados, para que o acesso ocorra somente após validação profissional.
+Como administrador da clínica, quero visualizar, editar e remover pacientes e médicos do sistema, para manter os dados sempre atualizados.
 
-**HdU07 — Receber notificações**
+### HdU07 — Consultar histórico de ações
 
-Como familiar autorizado, quero receber notificações sobre consultas próximas e exames liberados, para não perder nenhum evento importante.
+Como administrador da clínica, quero visualizar o log de ações realizadas pelos familiares, para garantir rastreabilidade e segurança no acesso aos prontuários.
 
-**HdU08 — Gerenciar pacientes**
-
-Como administrador da clínica, quero visualizar, editar e remover pacientes do sistema, para manter os dados sempre atualizados.
