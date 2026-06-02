@@ -14,4 +14,4 @@ As regras estão escritas com ênfase na **atividade de cuidado**, não no siste
 
 **RN07** - Toda ação realizada por um familiar (agendamento, cancelamento) fica registrada com data, hora e identificação do usuário.
 
-**RN08** - Dados sensíveis relacionados à saúde dos pacientes somente podem ser coletados, armazenados e compartilhados com o consentimento formal do paciente ou responsável legal.
+**RN08** - O tratamento de dados sensíveis de saúde deve estar em conformidade com a LGPD.
