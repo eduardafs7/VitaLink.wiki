@@ -23,7 +23,7 @@
 |F19|Histórico de ações|Log não registra ações|Perda de auditoria|Falha persistência|8|3|5|120|Teste de auditoria|
 |F20|Dashboard|Informações resumidas incorretas|Usuário mal informado|Erro agregação|6|4|4|96|Teste de dashboard|
 
-# MATRIZ FMEA 
+# MATRIZ FMEA(Tabela com Legendas) 
 
 <table>
   <tr>
@@ -87,8 +87,17 @@
     <td rowspan="2">Severidade muito alta</td>
   </tr>
   <tr>
-    <td>9</td>
+    <td>10</td>
     <td>Máxima</td>
     <td>10</td>
   </tr>
 </table>
+
+## Matriz FMEA 
+
+
+|Severidade ↓ x Ocorrência →|1-3 (Baixa)|4-6 (Média)|7-10 (Alta)|
+|:---:|:---:|:---:|:---:| 
+|8-10 (Alta)|F07, F08, F15, F18|F01, F06, F11|-|
+|5-7 (Média)|F04, F09, F10, F13, F14|F02, F05, F12, F16, F17, F19, F20|-|
+|1-4 (Baixa)|F03|-|-|
