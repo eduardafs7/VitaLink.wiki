@@ -1,6 +1,6 @@
 # TABELA FMEA # 
 
-|Código|Função|Modo de Falha|Efeito da Falha|Causa da Falha|S(Severidade)|O(Ocorrência)|D(Detecção)|NPR(Número de Prioridade de Risco)|Ações Recomendadas|
+|Código|Função|Modo de Falha|Efeito da Falha|Causa da Falha|S(Severidade)|O(Ocorrência)|D(Detecção)|RPN(Número de Prioridade de Risco)|Ações Recomendadas|
 |:---:|:---:|:---:|:---:| :---:| :---:| :---:| :---:| :---:| :---:|
 |F01|Permitir CPF duplicado|Dados incoerentes|Falha na validação|Falha na validação|8|4|3|93|Validar unicidade|
 |F02|Cadastro de paciente|Salvar paciente sem campos obrigatórios|Salvar paciente sem campos obrigatórios|Falha de validação|7|4|3|84|Testes de campos obrigatórios|
