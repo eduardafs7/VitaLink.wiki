@@ -23,4 +23,72 @@
 |F19|Histórico de ações|Log não registra ações|Perda de auditoria|Falha persistência|8|3|5|120|Teste de auditoria|
 |F20|Dashboard|Informações resumidas incorretas|Usuário mal informado|Erro agregação|6|4|4|96|Teste de dashboard|
 
+# MATRIZ FMEA 
 
+<table>
+  <tr>
+    <th colspan="2">OCORRÊNCIA</th>
+    <th colspan="2">SEVERIDADE</th>
+  </tr>
+  <tr>
+    <th>Classificação</th>
+    <th>Probabilidade</th>
+    <th>Classificação</th>
+    <th>Critério</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Remota/Improvável</td>
+    <td>1</td>
+    <td>Efeito não detectável no sistema</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Muito Baixa</td>
+    <td>2</td>
+    <td rowspan="3">Baixa severidade</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Pouco frequente</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Baixa</td>
+    <td>4</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Ocasional</td>
+    <td>5</td>
+    <td rowspan="2">Severidade moderada</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Moderada</td>
+    <td>6</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Frequente</td>
+    <td>7</td>
+    <td rowspan="2">Severidade alta</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Elevada</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Muito elevada</td>
+    <td>9</td>
+    <td rowspan="2">Severidade muito alta</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Máxima</td>
+    <td>10</td>
+  </tr>
+</table>
