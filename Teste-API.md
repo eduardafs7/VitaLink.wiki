@@ -4,7 +4,7 @@
  
 **Endpoint:** `POST /patients/:patientId/family-members`
  
-A regra RN02 define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite.
+A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio) define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite.
  
 #### Partições de Equivalência — Quantidade de Familiares Vinculados
  
