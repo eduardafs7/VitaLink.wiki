@@ -35,13 +35,28 @@ Resultado esperado: `HTTP 201 Created`
 ```
 Resultado esperado: `HTTP 422 — Limite de familiares atingido`
  
+### Implementação — Passo a Passo
+
+**Pré-condição:** backend rodando em `http://localhost:3000` e Postman instalado.
+
+**CT01:**
+1. Abrir o Postman e criar uma nova requisição
+2. Selecionar o método **POST** e inserir a URL `http://localhost:3000/patients/pat_maria/family-members`
+3. Na aba **Body**, selecionar **raw** e formato **JSON**
+4. Inserir os dados do CT01 e clicar em **Send**
+5. Verificar se o status retornado é `201 Created`
+
+**CT02:**
+1. Repetir o processo do CT01 mais 4 vezes com CPFs diferentes até o paciente atingir 5 familiares vinculados
+2. Manter a mesma URL com o paciente **Maria Oliveira** (`pat_maria`)
+3. Inserir os dados do CT02 no Body e clicar em **Send**
+4. Verificar se o status retornado é `422` com a mensagem de erro correspondente
+
+---
+
  
 ### Resultados
  
-Ferramenta: Postman
-
-**URL:** `POST http://localhost:3000/patients/pat_maria/family-members`
-
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---------------|-------------------|-----------------|--------|
