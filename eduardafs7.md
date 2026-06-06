@@ -1,0 +1,61 @@
+## Teste de API 1 — Limite de Familiares Vinculados
+ 
+### Modelagem — Particionamento de Equivalência
+ 
+**Endpoint:** `POST /patients/:patientId/family-members`
+ 
+A regra RN02 define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite.
+ 
+#### Partições de Equivalência — Quantidade de Familiares Vinculados
+ 
+| Índice | Partição | Descrição | Resultado Esperado |
+|--------|----------|-----------|-------------------|
+| P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | 201 — Familiar vinculado com sucesso |
+| P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | 422 — Limite de familiares atingido |
+ 
+#### Casos de Teste
+ 
+**CT01 — Partição P1: Vínculo dentro do limite**
+```json
+{
+  "name": "Lucas Oliveira",
+  "cpf": "44455566677",
+  "relationship": "Filho"
+}
+```
+Resultado esperado: `HTTP 201 Created`
+ 
+**CT02 — Partição P2: Tentativa de vincular o 6º familiar**
+```json
+{
+  "name": "Familiar Excedente",
+  "cpf": "99988877766",
+  "relationship": "Sobrinho"
+}
+```
+Resultado esperado: `HTTP 422 — Limite de familiares atingido`
+ 
+ 
+### Resultados
+ 
+Ferramenta: Postman
+
+**URL:** `POST http://localhost:3000/patients/pat_maria/family-members`
+
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---------------|-------------------|-----------------|--------|
+| CT01 | 201 — Familiar vinculado com sucesso | 201 — Familiar vinculado com sucesso | ✅ Aprovado |
+| CT02 | 422 — Limite de familiares atingido | 422 — Limite de familiares atingido | ✅ Aprovado |
+
+
+**CT01 — Vínculo dentro do limite**
+ 
+<img width="1420" height="785" alt="vinculando familiar" src="https://github.com/user-attachments/assets/e3c61ae4-0894-4339-aabc-10db2f1046d8" />
+
+
+**CT02 — Tentativa de vincular o 6º familiar**
+
+<img width="1434" height="606" alt="erro vincular" src="https://github.com/user-attachments/assets/e7987dda-26ce-4c45-9899-a240f95828ca" />
+
+ 
