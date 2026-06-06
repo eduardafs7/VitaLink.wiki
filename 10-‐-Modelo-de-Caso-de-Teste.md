@@ -1,8 +1,8 @@
-# 📋 Modelo de Caso de Teste (Template)
+#  Modelo de Caso de Teste (Template)
 
 Este documento apresenta o padrão oficial adotado para a criação, estruturação e documentação dos Casos de Teste (CT) de Caixa Preta do projeto VitaLink.
 
-## 📄 Estrutura do Caso de Teste
+## Estrutura do Caso de Teste
 
 | Campo | Descrição | Exemplo |
 | :--- | :--- | :--- |
@@ -18,7 +18,7 @@ Este documento apresenta o padrão oficial adotado para a criação, estruturaç
 
 ---
 
-## 🛠️ Instruções para Criação e Uso
+## Instruções para Criação e Uso
 1. **Padrão de ID:** 
    * `CT-PE-[XX]` para Particionamento de Equivalência
    * `CT-BVA-[XX]` para Análise de Valor Limite (Borda)
