@@ -4,7 +4,7 @@
 
 **Validação de CPF Duplicado**
 
-**Modo de Falha Controlado:** F01 – Permitir cadastro de paciente com CPF já existente.
+**Modo de Falha Controlado:** FM01 – Permitir cadastro de paciente com CPF já existente.
 
 **Descrição sucinta do teste:**
 
@@ -14,7 +14,7 @@ Cadastrar um paciente com CPF válido e, em seguida, tentar cadastrar outro paci
 
 **Validação de Campos Obrigatórios**
 
-**Modo de Falha Controlado:** F02 – Permitir cadastro de paciente sem preenchimento dos campos obrigatórios.
+**Modo de Falha Controlado:** FM02 – Permitir cadastro de paciente sem preenchimento dos campos obrigatórios.
 
 **Descrição sucinta do teste:**
 
@@ -24,7 +24,7 @@ Tentar cadastrar um paciente deixando campos obrigatórios em branco. O sistema 
 
 **Limite de Familiares Vinculados**
 
-**Modo de Falha Controlado:** F03 – Permitir mais de cinco familiares vinculados ao mesmo paciente.
+**Modo de Falha Controlado:** FM03 – Permitir mais de cinco familiares vinculados ao mesmo paciente.
 
 **Descrição sucinta do teste:**
 
@@ -34,7 +34,7 @@ Cadastrar cinco familiares para um paciente e tentar adicionar um sexto. O siste
 
 **Vínculo de Familiar**
 
-**Modo de Falha Controlado:** F04 – Familiar não vinculado corretamente ao paciente.
+**Modo de Falha Controlado:** FM04 – Familiar não vinculado corretamente ao paciente.
 
 **Descrição sucinta do teste:**
 
@@ -44,7 +44,7 @@ Cadastrar um familiar e verificar se ele aparece na lista de familiares vinculad
 
 **Envio de E-mail de Acesso**
 
-**Modo de Falha Controlado:** F05 – E-mail de acesso não enviado ao familiar.
+**Modo de Falha Controlado:** FM05 – E-mail de acesso não enviado ao familiar.
 
 **Descrição sucinta do teste:**
 
@@ -54,7 +54,7 @@ Após o vínculo do familiar, verificar o recebimento do e-mail contendo as inst
 
 **Login com Credenciais Válidas**
 
-**Modo de Falha Controlado:** F06 – Usuário válido não consegue acessar o sistema.
+**Modo de Falha Controlado:** FM06 – Usuário válido não consegue acessar o sistema.
 
 **Descrição sucinta do teste:**
 
@@ -64,7 +64,7 @@ Realizar login utilizando credenciais válidas e verificar o redirecionamento co
 
 **Login com Credenciais Inválidas**
 
-**Modo de Falha Controlado:** F07 – Usuário inválido consegue acessar o sistema.
+**Modo de Falha Controlado:** FM07 – Usuário inválido consegue acessar o sistema.
 
 **Descrição sucinta do teste:**
 
@@ -74,7 +74,7 @@ Tentar autenticação com credenciais incorretas e verificar se o acesso é nega
 
 **Controle de Permissões**
 
-**Modo de Falha Controlado:** F08 – Familiar visualiza dados de paciente não vinculado.
+**Modo de Falha Controlado:** FM08 – Familiar visualiza dados de paciente não vinculado.
 
 **Descrição sucinta do teste:**
 
@@ -84,7 +84,7 @@ Autenticar um familiar e tentar acessar informações de outro paciente sem vín
 
 **Consulta de Agendamentos**
 
-**Modo de Falha Controlado: **F09 – Consultas agendadas não são exibidas.
+**Modo de Falha Controlado: **FM09 – Consultas agendadas não são exibidas.
 
 **Descrição sucinta do teste:**
 
@@ -94,7 +94,7 @@ Acessar a área de consultas de um paciente que possua consultas cadastradas e v
 
 **Integridade dos Dados das Consultas**
 
-**Modo de Falha Controlado:** F10 – Consulta exibida com informações incorretas.
+**Modo de Falha Controlado:** FM10 – Consulta exibida com informações incorretas.
 
 **Descrição sucinta do teste:**
 
@@ -104,7 +104,7 @@ Comparar os dados exibidos na tela com os dados armazenados no banco de dados.
 
 **Solicitação de Agendamento**
 
-**Modo de Falha Controlado:** F11 – Solicitação de agendamento não registrada.
+**Modo de Falha Controlado:** FM11 – Solicitação de agendamento não registrada.
 
 **Descrição sucinta do teste:**
 
@@ -114,7 +114,7 @@ Solicitar um agendamento e verificar a criação do registro com status "Aguarda
 
 **Confirmação de Agendamento**
 
-**Modo de Falha Controlado:** F12 – Status do agendamento não atualizado para confirmado.
+**Modo de Falha Controlado:** FM12 – Status do agendamento não atualizado para confirmado.
 
 **Descrição sucinta do teste:**
 
@@ -124,7 +124,7 @@ Confirmar uma solicitação pelo painel administrativo e verificar a atualizaç�
 
 **Cancelamento Dentro do Prazo**
 
-**Modo de Falha Controlado:** F13 – Permitir cancelamento fora das regras definidas.
+**Modo de Falha Controlado:** FM13 – Permitir cancelamento fora das regras definidas.
 
 **Descrição sucinta do teste:**
 
@@ -134,7 +134,7 @@ Tentar cancelar consultas dentro e fora do prazo de 24 horas e verificar o compo
 
 **Registro de Cancelamentos**
 
-**Modo de Falha Controlado:** F14 – Cancelamento não registrado em histórico.
+**Modo de Falha Controlado:** FM14 – Cancelamento não registrado em histórico.
 
 **Descrição sucinta do teste:**
 
@@ -144,7 +144,7 @@ Cancelar uma consulta e verificar a existência do registro correspondente no lo
 
 **Controle de Liberação de Exames**
 
-**Modo de Falha Controlado:** F15 – Exame não liberado disponível para visualização.
+**Modo de Falha Controlado:** FM15 – Exame não liberado disponível para visualização.
 
 **Descrição sucinta do teste:**
 
@@ -154,7 +154,7 @@ Anexar um exame sem liberá-lo e verificar se o conteúdo permanece inacessível
 
 **Disponibilização de Exames Liberados**
 
-**Modo de Falha Controlado:** F16 – Exame liberado não aparece para o familiar.
+**Modo de Falha Controlado:** FM16 – Exame liberado não aparece para o familiar.
 
 **Descrição sucinta do teste:**
 
@@ -164,7 +164,7 @@ Liberar um exame e verificar sua disponibilidade na área de exames do familiar.
 
 **Envio de Lembretes Automáticos**
 
-**Modo de Falha Controlado:** F17 – Lembrete de consulta não enviado.
+**Modo de Falha Controlado:** FM17 – Lembrete de consulta não enviado.
 
 **Descrição sucinta do teste:**
 
@@ -174,7 +174,7 @@ Simular uma consulta marcada para as próximas 24 horas e verificar o envio da n
 
 **Destinatário das Notificações**
 
-**Modo de Falha Controlado:** F18 – Notificação enviada para familiar incorreto.
+**Modo de Falha Controlado:** FM18 – Notificação enviada para familiar incorreto.
 
 **Descrição sucinta do teste:**
 
@@ -184,7 +184,7 @@ Verificar se apenas os familiares vinculados recebem notificações relacionadas
 
 **Registro de Histórico de Ações**
 
-**Modo de Falha Controlado:** F19 – Histórico de ações não registrado.
+**Modo de Falha Controlado:** FM19 – Histórico de ações não registrado.
 
 **Descrição sucinta do teste:**
 
@@ -194,7 +194,7 @@ Executar ações de agendamento e cancelamento e validar a criação dos registr
 
 **Dashboard do Familiar**
 
-**Modo de Falha Controlado:** F20 – Dashboard exibe informações incorretas.
+**Modo de Falha Controlado:** FM20 – Dashboard exibe informações incorretas.
 
 **Descrição sucinta do teste:**
 Comparar as informações exibidas no painel inicial com os dados reais cadastrados no sistema.
