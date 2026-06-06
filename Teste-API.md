@@ -13,7 +13,7 @@ A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3
 | P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | 201 — Familiar vinculado com sucesso |
 | P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | 422 — Limite de familiares atingido |
  
-#### Casos de Teste
+### Casos de Teste
  
 **CT01 — Partição P1: Vínculo dentro do limite**
 ```json
@@ -23,7 +23,7 @@ A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3
   "relationship": "Filho"
 }
 ```
-Resultado esperado: `HTTP 201 Created`
+Resultado esperado: ` 201 Created`
  
 **CT02 — Partição P2: Tentativa de vincular o 6º familiar**
 ```json
@@ -33,7 +33,7 @@ Resultado esperado: `HTTP 201 Created`
   "relationship": "Sobrinho"
 }
 ```
-Resultado esperado: `HTTP 422 — Limite de familiares atingido`
+Resultado esperado: ` 422 — Limite de familiares atingido`
  
 ### Implementação — Passo a Passo
 
