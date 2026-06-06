@@ -174,7 +174,7 @@ Simular uma consulta marcada para as próximas 24 horas e verificar o envio da n
 
 **Destinatário das Notificações**
 
-**Modo de Falha Controlado: **F18 – Notificação enviada para familiar incorreto.
+**Modo de Falha Controlado:** F18 – Notificação enviada para familiar incorreto.
 
 **Descrição sucinta do teste:**
 
@@ -184,7 +184,7 @@ Verificar se apenas os familiares vinculados recebem notificações relacionadas
 
 **Registro de Histórico de Ações**
 
-**Modo de Falha Controlado: **F19 – Histórico de ações não registrado.
+**Modo de Falha Controlado:** F19 – Histórico de ações não registrado.
 
 **Descrição sucinta do teste:**
 
