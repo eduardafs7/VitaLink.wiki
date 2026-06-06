@@ -10,7 +10,11 @@ A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3
 | P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | Familiar vinculado com sucesso — mensagem de confirmação exibida |
 | P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | Mensagem de erro "Limite de familiares atingido" exibida na tela |
 
-#### Casos de Teste
+
+***
+
+
+### Casos de Teste
 
 **CT01 — Partição P1: Vínculo dentro do limite**
 
@@ -41,7 +45,7 @@ A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3
 ---
 
 ### Implementação — Passo a Passo
-**Pré-condição:** backend rodando em `http://localhost:3000` e frontend acessível em `http://localhost:5173`.
+backend rodando em `http://localhost:3000` e frontend acessível em `http://localhost:5173`.
 
 **CT01:**
 1. Acessar o frontend e clicar na aba **Atendente da Clínica**
@@ -49,15 +53,13 @@ A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3
 3. Preencher os campos com os dados do CT01
 4. Clicar em **Vincular**
 
-**CT02:**
+CT02:
 1. Repetir o processo do CT01 mais 3 vezes com CPFs diferentes até Maria ter 5 familiares
 2. Na seção **Vincular Familiar**, manter selecionado o paciente **Maria Oliveira**
 3. Preencher os campos com os dados do CT02
 4. Clicar em **Vincular**
 
 ### Resultados
-Ferramenta: navegador (frontend React + Vite)
-**URL:** `http://localhost:5173`
 
 <br>
 
