@@ -2,7 +2,7 @@
 
 |Código|Função|Modo de Falha|Efeito da Falha|Causa da Falha|S(Severidade)|O(Ocorrência)|D(Detecção)|RPN(Número de Prioridade de Risco)|Ações Recomendadas|
 |:---:|:---:|:---:|:---:| :---:| :---:| :---:| :---:| :---:| :---:|
-|FM01|Permitir CPF duplicado|Dados incoerentes|Falha na validação|Falha na validação|8|4|3|93|Validar unicidade|
+|FM01|Permitir CPF duplicado|Dados incoerentes|Falha na validação|Falha na validação|8|4|3|96|Validar unicidade|
 |FM02|Cadastro de paciente|Salvar paciente sem campos obrigatórios|Salvar paciente sem campos obrigatórios|Falha de validação|7|4|3|84|Testes de campos obrigatórios|
 |FM03|Vincular familiar|Permitir mais de 5 familiares|Violação RN02|Regra não aplicada|6|4|3|72|Teste de limite|
 |FM04|Vincular familiar|Familiar não vinculado corretamente|Acesso indisponível|Erro de persistência|7|3|4|84|Teste de banco|
