@@ -278,23 +278,45 @@ Os testes executados apresentaram conformidade com o comportamento esperado do e
 
 <br>
 
-#Teste de Interface: Vínculo de Familiar
- 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Teste de Interface: Vínculo de Familiar</h1>
+<blockquote>
+<p>A <a href="https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio">RN2</a> define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite na interface web.</p>
+</blockquote>
+&lt;br&gt;
+<h2>Modelagem — Particionamento de Equivalência</h2>
+<p><strong>Funcionalidade:</strong> Vínculo de Familiar ao Paciente</p>
+
+Índice | Partição | Descrição | Resultado Esperado
+-- | -- | -- | --
+P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | Familiar vinculado ao paciente.
+P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | Limite de familiares atingido
+
+
+<p>Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de vínculo de familiar, sem divergências entre resultado obtido e resultado esperado.</p>
+&lt;br&gt;</body></html><!--EndFragment-->
+</body>
+</html># Teste de Interface: Vínculo de Familiar
+> A [[RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio)](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio) define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite na interface web.
+
 <br>
-##Modelagem — Particionamento de Equivalência
- 
+
+## Modelagem — Particionamento de Equivalência
+
 **Funcionalidade:** Vínculo de Familiar ao Paciente
- 
+
 | Índice | Partição | Descrição | Resultado Esperado |
 |--------|----------|-----------|-------------------|
 | P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | Familiar vinculado ao paciente. |
 | P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | Limite de familiares atingido |
- 
+
 <br>
-##Casos de Teste
- 
+
+## Casos de Teste
+
 **CT01 — Partição P1: Vínculo dentro do limite**
- 
+
 | Campo | Valor |
 |-------|-------|
 | Perfil de acesso | Atendente da Clínica |
@@ -303,11 +325,11 @@ Os testes executados apresentaram conformidade com o comportamento esperado do e
 | CPF | 77788898900 |
 | Parentesco | Filho |
 | E-mail | lucas@example.com |
- 
+
 Resultado esperado: `Familiar vinculado ao paciente.`
- 
+
 **CT02 — Partição P2: Tentativa de vincular o 6º familiar**
- 
+
 | Campo | Valor |
 |-------|-------|
 | Perfil de acesso | Atendente da Clínica |
@@ -316,22 +338,23 @@ Resultado esperado: `Familiar vinculado ao paciente.`
 | Nome do familiar | Familiar Excedente |
 | CPF | 99988877766 |
 | Parentesco | Sobrinho |
- 
+
 Resultado esperado: `Limite de familiares atingido`
- 
+
 <br>
-##Implementação — Robot Framework com SeleniumLibrary
- 
+
+## Implementação — Robot Framework com SeleniumLibrary
+
 **Suite de Teste — `teste_familiar.robot`**
- 
+
 ```robotframework
 *** Settings ***
 Library    SeleniumLibrary
- 
+
 *** Variables ***
 ${URL}        http://localhost:5173
 ${BROWSER}    firefox
- 
+
 *** Test Cases ***
 CT01 — Vínculo dentro do limite
     Open Browser    ${URL}    ${BROWSER}
@@ -345,7 +368,7 @@ CT01 — Vínculo dentro do limite
     Page Should Contain    Familiar vinculado ao paciente.
     Capture Page Screenshot    ct01_sucesso.png
     Close Browser
- 
+
 CT02 — Tentativa de vincular o 6º familiar
     Open Browser    ${URL}    ${BROWSER}
     Click Button    xpath=//button[contains(text(), 'Atendente da Clínica')]
@@ -364,57 +387,60 @@ CT02 — Tentativa de vincular o 6º familiar
     Capture Page Screenshot    ct02_erro.png
     Close Browser
 ```
- 
+
 **Comando de execução**
- 
+
 ```bash
 robot teste_familiar.robot
 ```
- 
+
 <br>
-##Ambiente de Testes
- 
+
+## Ambiente de Testes
+
 Ferramenta: Robot Framework 7.4.2 + SeleniumLibrary
- 
+
 Navegador: Mozilla Firefox
- 
+
 Ambiente: Local (localhost)
- 
+
 Base URL: `http://localhost:5173`
- 
+
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---------------|-------------------|-----------------|--------|
 | CT01 | Familiar vinculado ao paciente. | Familiar vinculado ao paciente. | ✅ Aprovado |
 | CT02 | Limite de familiares atingido | Limite de familiares atingido | ✅ Aprovado |
- 
+
 <br>
+
 **CT01 — Vínculo dentro do limite**
- 
+
 <!-- print CT01 -->
- 
+
 <br>
+
 **CT02 — Tentativa de vincular o 6º familiar**
- 
+
 <!-- print CT02 -->
- 
+
 <br>
-##Arquivos de Evidência
- 
+
+## Arquivos de Evidência
+
 | Arquivo | Descrição | Link |
 |---------|-----------|------|
-| `report.html` | Resumo executivo da execução dos testes | [Abrir report.html](report.html) |
-| `log.html` | Log detalhado com screenshots embutidas | [Abrir log.html](log.html) |
-| `output.xml` | Resultado bruto da execução dos testes | [Abrir output.xml](output.xml) |
- 
+| `report.html` | Resumo executivo da execução dos testes | [[Abrir report.html](https://claude.ai/chat/report.html)](report.html) |
+| `log.html` | Log detalhado com screenshots embutidas | [[Abrir log.html](https://claude.ai/chat/log.html)](log.html) |
+| `output.xml` | Resultado bruto da execução dos testes | [[Abrir output.xml](https://claude.ai/chat/output.xml)](output.xml) |
+
 <br>
-##Conclusão
- 
+
+## Conclusão
+
 | Total de testes | Aprovados | Reprovados |
 |----------------|-----------|------------|
 | 2 | 2 | 0 |
- 
-Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de vínculo de familiar, sem divergências entre resultado obtido e resultado esperado.
- 
-<br>
 
- 
+Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de vínculo de familiar, sem divergências entre resultado obtido e resultado esperado.
+
+<br>
