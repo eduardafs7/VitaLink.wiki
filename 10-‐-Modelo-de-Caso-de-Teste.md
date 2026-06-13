@@ -1,27 +1,42 @@
-#  Modelo de Caso de Teste (Template)
 
-Este documento apresenta o padrão oficial adotado para a criação, estruturação e documentação dos Casos de Teste (CT) de Caixa Preta do projeto VitaLink.
-
-## Estrutura do Caso de Teste
-
-| Campo | Descrição | Exemplo |
-| :--- | :--- | :--- |
-| **ID do Teste** | Identificador único estruturado do caso de teste. | CT-PE-01, CT-BVA-02, CT-TD-01 |
-| **Título do Cenário** | Descrição clara e concisa do objetivo do teste. | Validar limite de caracteres do nome. |
-| **Tipo de Teste** | **Teste de Aceite** (Fluxo feliz) ou **Controle de Falha** (Tratamento de erros). | Teste de Aceite |
-| **Técnica Aplicada** | Técnica utilizada: PE (Partição), BVA (Limites) ou TD (Tabela de Decisão). | Análise de Valor Limite (BVA) |
-| **Pré-condições** | O que o sistema ou o estado dos dados necessita para rodar o teste. | Paciente deve estar cadastrado no sistema. |
-| **Dados de Entrada** | Os valores exatos informados nos campos de entrada do sistema. | Idade = 0 |
-| **Passo a Passo** | Sequência lógica de etapas para executar a validação. | 1. Ir para a rota... / 2. Inserir dado... |
-| **Resultado Esperado**| O comportamento correto que o sistema deve apresentar. | Exibição de alerta informando erro no campo. |
-| **Status** | Estado atual do teste (Padrão inicial: `A executar`). | A executar |
-
+## Template
+ 
+Este documento define o padrão adotado pelo grupo para criação e documentação dos Casos de Teste (CT) de Caixa Preta do projeto VitaLink.
+ 
 ---
-
+ 
+## Estrutura do Caso de Teste
+ 
+| Campo | Descrição | Exemplo |
+|-------|-----------|---------|
+| **ID do Teste** | Identificador único estruturado | CT-PE-01, CT-BVA-01, CT-TD-01 |
+| **Título do Cenário** | Descrição clara e concisa do objetivo | Cadastro de paciente com dados válidos |
+| **Tipo de Teste** | Teste de Aceite (fluxo feliz) ou Controle de Falha (tratamento de erros) | Teste de Aceite |
+| **Técnica Aplicada** | PE, BVA ou TD | Partição de Equivalência (PE) |
+| **Requisito / Regra** | RF ou RN relacionado | RF01, RN03 |
+| **Pré-condições** | Estado necessário do sistema antes de executar | Backend rodando em http://localhost:3000 |
+| **Dados de Entrada** | Valores exatos usados no teste | `{ "name": "João Silva", "cpf": "11122233344" }` |
+| **Passo a Passo** | Sequência de etapas para executar o teste | 1. Acessar o endpoint... 2. Enviar os dados... |
+| **Resultado Esperado** | Comportamento correto que o sistema deve apresentar | HTTP 201 — paciente cadastrado |
+| **Status** | Estado atual | A executar / Aprovado / Reprovado |
+ 
+---
+ 
 ## Instruções para Criação e Uso
-1. **Padrão de ID:** 
-   * `CT-PE-[XX]` para Particionamento de Equivalência
-   * `CT-BVA-[XX]` para Análise de Valor Limite (Borda)
-   * `CT-TD-[XX]` para Tabela de Decisão
-2. **Independência de Execução:** O passo a passo deve ser autoexplicativo, permitindo que qualquer membro do grupo ou o professor consiga executar o teste perfeitamente.
-3. **Casos de Controle de Falha:** Devem sempre focar em entradas inválidas, verificando se o sistema se comporta de forma segura (mensagens de erro amigáveis, bloqueios de requisição) em vez de quebrar (retornar Erro 500).
+ 
+**Padrão de ID:**
+- `CT-PE-[XX]` — Particionamento de Equivalência
+
+- `CT-BVA-[XX]` — Análise de Valor de Borda
+
+- `CT-TD-[XX]` — Tabela de Decisão
+
+**Tipos de teste:**
+
+* **Teste de Aceite:** valida o fluxo feliz — entradas válidas produzem o resultado correto
+
+* **Controle de Falha:** valida que entradas inválidas são rejeitadas com mensagem de erro adequada, sem retornar erro 500 nem persistir dados incorretos.
+
+* **Independência de execução:** o passo a passo deve ser autoexplicativo — qualquer membro do grupo ou o professor deve conseguir executar o teste sem explicações adicionais.
+
+* **Coerência com o sistema:** todos os casos devem refletir o comportamento real do código. Mensagens de erro, status HTTP e regras de negócio foram verificados diretamente no código-fonte.
