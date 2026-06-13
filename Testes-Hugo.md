@@ -214,7 +214,7 @@ Responsável pelo cadastro de novos pacientes idosos no sistema VitaLink. Apenas
 ## Endpoint
 
 ```
-POST http://localhost:8080/pacientes
+POST http://localhost:3000/pacientes
 ```
 
 ---
