@@ -1,19 +1,21 @@
-## Teste de API 1 — Limite de Familiares Vinculados
+# Teste de API 1: Limite de Familiares Vinculados
+> A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio) define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite.
  
-### Modelagem — Particionamento de Equivalência
+<br> 
+
+## Modelagem — Particionamento de Equivalência
  
 **Endpoint:** `POST /patients/:patientId/family-members`
- 
-A [RN2](https://github.com/eduardafs7/VitaLink/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio) define que cada paciente pode ter no máximo 5 familiares vinculados. O teste verifica se o sistema respeita esse limite.
- 
-#### Partições de Equivalência — Quantidade de Familiares Vinculados
- 
+
+  
 | Índice | Partição | Descrição | Resultado Esperado |
 |--------|----------|-----------|-------------------|
 | P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | 201 — Familiar vinculado com sucesso |
 | P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | 422 — Limite de familiares atingido |
  
-### Casos de Teste
+<br> 
+
+## Casos de Teste
  
 **CT01 — Partição P1: Vínculo dentro do limite**
 ```json
@@ -34,10 +36,13 @@ Resultado esperado: ` 201 Created`
 }
 ```
 Resultado esperado: ` 422 — Limite de familiares atingido`
- 
-### Implementação — Passo a Passo
 
-**Pré-condição:** backend rodando em `http://localhost:3000` e Postman instalado.
+ <br> 
+
+## Implementação
+
+Backend rodando em `http://localhost:3000` e Postman instalado.
+
 
 **CT01:**
 1. Abrir o Postman e criar uma nova requisição
@@ -52,10 +57,9 @@ Resultado esperado: ` 422 — Limite de familiares atingido`
 3. Inserir os dados do CT02 no Body e clicar em **Send**
 4. Verificar se o status retornado é `422` com a mensagem de erro correspondente
 
----
+<br> 
 
- 
-### Resultados
+## Resultados
  
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
@@ -63,13 +67,17 @@ Resultado esperado: ` 422 — Limite de familiares atingido`
 | CT01 | 201 — Familiar vinculado com sucesso | 201 — Familiar vinculado com sucesso | ✅ Aprovado |
 | CT02 | 422 — Limite de familiares atingido | 422 — Limite de familiares atingido | ✅ Aprovado |
 
+<br> 
 
-**CT01 — Vínculo dentro do limite**
+
+**CT01 - Vínculo dentro do limite**
  
 <img width="1420" height="785" alt="vinculando familiar" src="https://github.com/user-attachments/assets/e3c61ae4-0894-4339-aabc-10db2f1046d8" />
 
+<br> 
 
-**CT02 — Tentativa de vincular o 6º familiar**
+
+**CT02 - Tentativa de vincular o 6º familiar**
 
 <img width="1434" height="606" alt="erro vincular" src="https://github.com/user-attachments/assets/e7987dda-26ce-4c45-9899-a240f95828ca" />
 
