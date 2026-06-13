@@ -244,7 +244,9 @@ Resultado esperado: `404 — Not Found`
 ## Ambiente de Testes
 
 Ferramenta: Postman
+
 Ambiente: Local (localhost)
+
 Base URL: `http://localhost:3000`
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
@@ -275,4 +277,144 @@ Base URL: `http://localhost:3000`
 Os testes executados apresentaram conformidade com o comportamento esperado do endpoint, sem divergências entre resultado obtido e resultado esperado.
 
 <br>
+
+#Teste de Interface: Vínculo de Familiar
+ 
+<br>
+##Modelagem — Particionamento de Equivalência
+ 
+**Funcionalidade:** Vínculo de Familiar ao Paciente
+ 
+| Índice | Partição | Descrição | Resultado Esperado |
+|--------|----------|-----------|-------------------|
+| P1 | Quantidade válida | Paciente tem menos de 5 familiares vinculados | Familiar vinculado ao paciente. |
+| P2 | Quantidade inválida | Paciente já tem 5 familiares vinculados | Limite de familiares atingido |
+ 
+<br>
+##Casos de Teste
+ 
+**CT01 — Partição P1: Vínculo dentro do limite**
+ 
+| Campo | Valor |
+|-------|-------|
+| Perfil de acesso | Atendente da Clínica |
+| Paciente | João Pereira (pat_joao) |
+| Nome do familiar | Lucas Oliveira |
+| CPF | 77788898900 |
+| Parentesco | Filho |
+| E-mail | lucas@example.com |
+ 
+Resultado esperado: `Familiar vinculado ao paciente.`
+ 
+**CT02 — Partição P2: Tentativa de vincular o 6º familiar**
+ 
+| Campo | Valor |
+|-------|-------|
+| Perfil de acesso | Atendente da Clínica |
+| Paciente | Maria Oliveira (pat_maria) |
+| Familiares já vinculados | 5 |
+| Nome do familiar | Familiar Excedente |
+| CPF | 99988877766 |
+| Parentesco | Sobrinho |
+ 
+Resultado esperado: `Limite de familiares atingido`
+ 
+<br>
+##Implementação — Robot Framework com SeleniumLibrary
+ 
+**Suite de Teste — `teste_familiar.robot`**
+ 
+```robotframework
+*** Settings ***
+Library    SeleniumLibrary
+ 
+*** Variables ***
+${URL}        http://localhost:5173
+${BROWSER}    firefox
+ 
+*** Test Cases ***
+CT01 — Vínculo dentro do limite
+    Open Browser    ${URL}    ${BROWSER}
+    Click Button    xpath=//button[contains(text(), 'Atendente da Clínica')]
+    Select From List By Label    xpath=//label[contains(text(), 'Paciente')]/select    João Pereira (pat_joao)
+    Input Text    xpath=//label[contains(text(), 'Nome do familiar')]/input    Lucas Oliveira
+    Input Text    xpath=//label[contains(text(), 'CPF')]/input    77788898900
+    Input Text    xpath=//label[contains(text(), 'Parentesco')]/input    Filho
+    Input Text    xpath=//label[contains(text(), 'E-mail')]/input    lucas@example.com
+    Click Button    xpath=//button[contains(text(), 'Vincular familiar')]
+    Page Should Contain    Familiar vinculado ao paciente.
+    Capture Page Screenshot    ct01_sucesso.png
+    Close Browser
+ 
+CT02 — Tentativa de vincular o 6º familiar
+    Open Browser    ${URL}    ${BROWSER}
+    Click Button    xpath=//button[contains(text(), 'Atendente da Clínica')]
+    Select From List By Label    xpath=//label[contains(text(), 'Paciente')]/select    Maria Oliveira (pat_maria)
+    FOR    ${cpf}    IN    11111111111    22222222222    33333333333    44444444444
+        Input Text    xpath=//label[contains(text(), 'Nome do familiar')]/input    Familiar ${cpf}
+        Input Text    xpath=//label[contains(text(), 'CPF')]/input    ${cpf}
+        Input Text    xpath=//label[contains(text(), 'Parentesco')]/input    Parente
+        Click Button    xpath=//button[contains(text(), 'Vincular familiar')]
+    END
+    Input Text    xpath=//label[contains(text(), 'Nome do familiar')]/input    Familiar Excedente
+    Input Text    xpath=//label[contains(text(), 'CPF')]/input    99988877766
+    Input Text    xpath=//label[contains(text(), 'Parentesco')]/input    Sobrinho
+    Click Button    xpath=//button[contains(text(), 'Vincular familiar')]
+    Page Should Contain    Limite de familiares atingido
+    Capture Page Screenshot    ct02_erro.png
+    Close Browser
+```
+ 
+**Comando de execução**
+ 
+```bash
+robot teste_familiar.robot
+```
+ 
+<br>
+##Ambiente de Testes
+ 
+Ferramenta: Robot Framework 7.4.2 + SeleniumLibrary
+ 
+Navegador: Mozilla Firefox
+ 
+Ambiente: Local (localhost)
+ 
+Base URL: `http://localhost:5173`
+ 
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---------------|-------------------|-----------------|--------|
+| CT01 | Familiar vinculado ao paciente. | Familiar vinculado ao paciente. | ✅ Aprovado |
+| CT02 | Limite de familiares atingido | Limite de familiares atingido | ✅ Aprovado |
+ 
+<br>
+**CT01 — Vínculo dentro do limite**
+ 
+<!-- print CT01 -->
+ 
+<br>
+**CT02 — Tentativa de vincular o 6º familiar**
+ 
+<!-- print CT02 -->
+ 
+<br>
+##Arquivos de Evidência
+ 
+| Arquivo | Descrição | Link |
+|---------|-----------|------|
+| `report.html` | Resumo executivo da execução dos testes | [Abrir report.html](report.html) |
+| `log.html` | Log detalhado com screenshots embutidas | [Abrir log.html](log.html) |
+| `output.xml` | Resultado bruto da execução dos testes | [Abrir output.xml](output.xml) |
+ 
+<br>
+##Conclusão
+ 
+| Total de testes | Aprovados | Reprovados |
+|----------------|-----------|------------|
+| 2 | 2 | 0 |
+ 
+Os testes automatizados executados com Robot Framework e SeleniumLibrary apresentaram conformidade com o comportamento esperado da tela de vínculo de familiar, sem divergências entre resultado obtido e resultado esperado.
+ 
+<br>
+
  
