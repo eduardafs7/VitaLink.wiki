@@ -511,17 +511,6 @@ Base URL: `http://localhost:5173`
 | CT01 | Resultado liberado para familiares | List with locator 'xpath=//div[contains(@class, 'mini-action')]//select' not found | ❌ Reprovado |
 | CT02 | Exame não aparece na lista de pendentes | Exame não aparece na lista de pendentes | ✅ Aprovado |
 
-<br>
-
-**CT01 — Liberação de exame existente**
-
-<!-- print CT01 -->
-
-<br>
-
-**CT02 — Exame já liberado não aparece na lista**
-
-<!-- print CT02 -->
 
 <br>
 
@@ -529,9 +518,9 @@ Base URL: `http://localhost:5173`
 
 | Arquivo | Descrição | Link |
 |---------|-----------|------|
-| `report.html` | Resumo executivo da execução dos testes | [[Abrir report.html](https://claude.ai/chat/report.html)](report.html) |
-| `log.html` | Log detalhado com screenshots embutidas | [[Abrir log.html](https://claude.ai/chat/log.html)](log.html) |
-| `output.xml` | Resultado bruto da execução dos testes | [[Abrir output.xml](https://claude.ai/chat/output.xml)](output.xml) |
+| `report.html` | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/eduardafs7/VitaLink/blob/main/tests/report2.html) |
+| `log.html` | Log detalhado com screenshots embutidas | [Abrir log.html](https://github.com/eduardafs7/VitaLink/blob/main/tests/log2.html) |
+| `output.xml` | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/eduardafs7/VitaLink/blob/main/tests/output2.xml) |
 
 <br>
 
