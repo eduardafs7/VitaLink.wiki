@@ -35,14 +35,54 @@ Resultado esperado: ` 201 Created`
   "relationship": "Sobrinho"
 }
 ```
-Resultado esperado: ` 422 — Limite de familiares atingido`
+Resultado esperado: ` 422 Limite de familiares atingido`
 
  <br> 
 
-## Implementação
+<br>
 
-Backend rodando em `http://localhost:3000` e Postman instalado.
+## Documentação da API
 
+**Endpoint:** `POST /patients/:patientId/family-members`
+
+**Descrição:** Vincula um novo familiar autorizado ao perfil de um paciente cadastrado, respeitando o limite máximo de 5 familiares por paciente.
+
+**Headers**  `Content-Type application/json`
+
+**Body**
+```json
+{
+  "name": "string",
+  "cpf": "string (11 dígitos)",
+  "relationship": "string",
+  "email": "string"
+}
+```
+
+**Respostas**
+
+201 — Familiar vinculado com sucesso
+```json
+{
+  "id": "fam_001",
+  "name": "Lucas Oliveira",
+  "cpf": "44455566677",
+  "relationship": "Filho",
+  "email": null,
+  "userId": null,
+  "linkedAt": "2026-06-12T10:00:00.000Z"
+}
+```
+
+422 — Limite de familiares atingido
+```json
+{
+  "error": "Limite de familiares atingido"
+}
+```
+<br>
+
+## Implementação no Postman
 
 **CT01:**
 1. Abrir o Postman e criar uma nova requisição
@@ -59,8 +99,14 @@ Backend rodando em `http://localhost:3000` e Postman instalado.
 
 <br> 
 
-## Resultados
- 
+## Ambiente de Testes
+
+Ferramenta: Postman
+
+Ambiente: Local (localhost)
+
+Base URL: `http://localhost:3000`
+
 
 | Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
 |---------------|-------------------|-----------------|--------|
@@ -80,5 +126,18 @@ Backend rodando em `http://localhost:3000` e Postman instalado.
 **CT02 - Tentativa de vincular o 6º familiar**
 
 <img width="1434" height="606" alt="erro vincular" src="https://github.com/user-attachments/assets/e7987dda-26ce-4c45-9899-a240f95828ca" />
+
+<br>
+
+## Conclusão
+
+| Total de testes | Aprovados | Reprovados |
+|----------------|-----------|------------|
+| 2 | 2 | 0 |
+
+
+Os testes executados apresentaram conformidade com o comportamento esperado do endpoint, sem divergências entre resultado obtido e resultado esperado.
+
+<br>
 
  
