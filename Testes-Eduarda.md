@@ -429,7 +429,7 @@ Base URL: `http://localhost:5173`
 
 | Arquivo | Descrição | Link |
 |---------|-----------|------|
-| `report.html` | Resumo executivo da execução dos testes | [report.html](https://github.com/eduardafs7/VitaLink/blob/main/front/tests/results/report.html) |
+| `report.html` | Resumo executivo da execução dos testes | [report.html]() |
 | `log.html` | Log detalhado com screenshots embutidas | [[Abrir log.html](https://claude.ai/chat/log.html)](log.html) |
 | `output.xml` | Resultado bruto da execução dos testes | [[Abrir output.xml](https://claude.ai/chat/output.xml)](output.xml) |
 
