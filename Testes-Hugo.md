@@ -367,8 +367,6 @@ pm.test("Código de erro correto", function () {
 
 ## Caso de Teste CT05 — CPF já cadastrado
 
-> ⚠️ Executar após CT03 para garantir que o CPF já esteja no sistema.
-
 ### Body (Request)
 
 ```json
@@ -399,19 +397,6 @@ pm.test("Código de erro correto", function () {
 ```
 
 ---
-
-## Passo a Passo para Execução
-
-1. Abrir o **Postman**.
-2. Criar uma nova **Collection** chamada `VitaLink - Testes de API`.
-3. Adicionar uma nova requisição: método `POST`, URL `http://localhost:3000/pacientes`.
-4. Na aba **Headers**, adicionar `Content-Type: application/json`.
-5. Na aba **Body**, selecionar **raw** e **JSON**, e colar o body de cada caso de teste.
-6. Na aba **Tests**, colar os scripts correspondentes ao caso de teste.
-7. Clicar em **Send** e verificar os resultados na aba **Test Results**.
-8. Repetir os passos 5 a 7 para cada caso de teste (CT01 a CT05).
-
-> 💡 **Dica:** Salve cada caso de teste como uma requisição separada dentro da Collection para facilitar a reexecução.
 
 # Relatório de Execução de Testes — Cadastro de Paciente
 
@@ -946,18 +931,6 @@ pm.test("Nível de acesso completo na resposta", function () {
 
 ---
 
-## Passo a Passo para Execução
-
-1. Abrir o **Postman**.
-2. Na Collection `VitaLink - Testes de API` (criada no Teste 1), adicionar uma nova pasta chamada `POST /autorizacoes`.
-3. Adicionar uma nova requisição: método `POST`, URL `http://localhost:8080/autorizacoes`.
-4. Na aba **Headers**, adicionar `Content-Type: application/json`.
-5. Na aba **Body**, selecionar **raw** e **JSON**, e colar o body do caso de teste desejado.
-6. Na aba **Tests**, colar os scripts correspondentes ao caso de teste.
-7. Clicar em **Send** e verificar os resultados na aba **Test Results**.
-8. Repetir os passos 5 a 7 para cada caso de teste (CT01 a CT05).
-
-> ⚠️ **Pré-requisito:** Os casos CT02 a CT05 utilizam o `idPaciente` `p1a2b3c4`, que deve existir no banco de dados. Certifique-se de executar o CT03 do Teste de API 1 antes de iniciar estes testes.
 
 # Relatório de Execução de Testes — Autorização de Familiar
 
@@ -1316,18 +1289,6 @@ robot cadastro_paciente.robot
 
 ---
 
-## Arquivos de Evidência da Execução
-
-Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
-
-| Arquivo | Descrição | Link |
-|---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](../reports/cadastro_paciente/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](../reports/cadastro_paciente/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](../reports/cadastro_paciente/output.xml) |
-
----
-
 ## Resumo dos Resultados
 
 | Total de testes | Aprovados | Reprovados |
@@ -1544,18 +1505,6 @@ robot autorizacao_familiar.robot
 | CT03 — E-mail inválido | E-mail inválido | E-mail inválido | ✅ Aprovado |
 | CT04 — Nível não selecionado | Selecione o nível de acesso | Selecione o nível de acesso | ✅ Aprovado |
 | CT05 — Paciente não encontrado | Paciente não encontrado | Paciente não encontrado | ✅ Aprovado |
-
----
-
-## Arquivos de Evidência da Execução
-
-Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
-
-| Arquivo | Descrição | Link |
-|---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](../reports/autorizacao_familiar/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](../reports/autorizacao_familiar/log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](../reports/autorizacao_familiar/output.xml) |
 
 ---
 
