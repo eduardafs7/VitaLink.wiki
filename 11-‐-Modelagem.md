@@ -1,4 +1,4 @@
-# 11 — Modelagem de Testes (Caixa Preta)
+Modelagem de Testes (Caixa Preta)
  
 Esta página reúne os casos de teste de caixa preta do projeto VitaLink, organizados por técnica. Cada link leva à página individual do caso de teste.
  
@@ -27,7 +27,7 @@ Os casos cobrem os dois tipos exigidos:
  
 | ID | Título | Tipo | Requisito |
 |----|--------|------|-----------|
-| [CT-TD-01](./CT-TD-01) | Cadastro de paciente — combinações de campos obrigatórios | Aceite + Controle de Falha | RF01 |
-| [CT-TD-02](./CT-TD-02) | Vínculo de familiar — combinações de campos obrigatórios | Aceite + Controle de Falha | RF02 |
+| [CT-TD-01](./CT-TD-01) | Cadastro de paciente — combinações de campos obrigatórios | Aceite e Controle de Falha | RF01 |
+| [CT-TD-02](./CT-TD-02) | Vínculo de familiar — combinações de campos obrigatórios | Aceite e Controle de Falha | RF02 |
 
 ---
